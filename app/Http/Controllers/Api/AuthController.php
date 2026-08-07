@@ -3,19 +3,17 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:8',
-        ]);
+        $validated = $request->validated();
 
         $user = User::create($validated);
         $token = $user->createToken('api-token')->plainTextToken;
@@ -26,12 +24,9 @@ class AuthController extends Controller
         ], 201);
    }
 
-   public function login(Request $request)
+   public function login(LoginRequest $request)
    {
-       $validated = $request->validate([
-           'email' => 'required|email',
-           'password' => 'required'
-       ]);
+       $validated = $request->validated();
 
        if (!Auth::attempt($validated))
        {

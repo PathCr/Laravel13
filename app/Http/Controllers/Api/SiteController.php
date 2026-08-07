@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ReviewFilterRequest;
 use App\Http\Requests\StoreSiteRequest;
 use App\Http\Requests\UpdateSiteRequest;
+use App\Http\Resources\ReviewResource;
 use App\Http\Resources\SiteResource;
 use App\Models\Site;
 use Illuminate\Http\Request;
@@ -63,5 +65,23 @@ class SiteController extends Controller
         $this->authorize('delete', $site);
         $site->delete();
         return response()->json(null, 204);
+    }
+
+    public function reviews(ReviewFilterRequest $request, Site $site)
+    {
+        $this->authorize('view', $site);
+        $statusReview= $request->validated()['status'] ?? null;
+
+        if ($statusReview !== null)
+        {
+            $reviews = $site->reviews()
+                ->where('status', 'approved')
+                ->get();
+        } else {
+            $reviews = $site->reviews()
+            ->get();
+        }
+
+        return ReviewResource::collection($reviews);
     }
 }

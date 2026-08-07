@@ -9,6 +9,10 @@ class Review extends Model
 {
     use HasFactory;
 
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_APPROVED = 'approved';
+    public const STATUS_REJECTED = 'rejected';
+
     protected $fillable = ['site_id', 'author_name', 'rating', 'text', 'status', 'ip'];
     public function site(): BelongsTo
     {
