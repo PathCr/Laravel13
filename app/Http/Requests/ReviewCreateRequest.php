@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
+use Waad\ProfanityFilter\Facades\ProfanityFilter;
 
 class ReviewCreateRequest extends FormRequest
 {
@@ -13,6 +15,15 @@ class ReviewCreateRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $message = ProfanityFilter::filter($this->text);
+
+        $this->merge([
+           'text' => $message,
+        ]);
     }
 
     /**
