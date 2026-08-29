@@ -16,7 +16,7 @@ use Illuminate\Http\JsonResponse;
 class SiteController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Вывод всех сайтов авторизованного админа
      */
     public function index(Request $request): AnonymousResourceCollection
     {
@@ -25,7 +25,7 @@ class SiteController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Создание новой сущности (сайта)
      */
     public function store(StoreSiteRequest $request): SiteResource
     {
@@ -39,7 +39,7 @@ class SiteController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Получить данные по сайту
      */
     public function show(Site $site): SiteResource
     {
@@ -48,7 +48,7 @@ class SiteController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Обновить данные сайта
      */
     public function update(UpdateSiteRequest $request, Site $site): SiteResource
     {
@@ -60,17 +60,22 @@ class SiteController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    /*
     public function destroy(Site $site): JsonResponse
     {
         $this->authorize('delete', $site);
         $site->delete();
         return response()->json(null, 204);
     }
+    */
 
+    /**
+     * Вывод всех отзывов авторизованного админа со статусом approved
+     */
     public function reviews(ReviewFilterRequest $request, Site $site)
     {
         $this->authorize('view', $site);
-        $statusReview= $request->validated()['status'] ?? null;
+        $statusReview = $request->validated()['status'] ?? null;
 
         if ($statusReview !== null)
         {

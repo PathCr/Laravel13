@@ -11,6 +11,13 @@ use App\Models\Site;
 
 class WidgetController extends Controller
 {
+    /**
+     * Вывод всех отзывов со статусами:
+     * 
+     * is_active => true
+     * 
+     * status => approved
+     */
     public function reviews(string $publicKey)
     {
         $site = Site::where('public_key', $publicKey)->where('is_active', true)->first();
@@ -24,6 +31,11 @@ class WidgetController extends Controller
         return ReviewResource::collection($reviews);
     }
 
+    /**
+     * Отправка отзыва на модерацию
+     * 
+     * status => pending
+     */
     public function store(ReviewCreateRequest $request, string $publicKey)
     {
         $site = Site::where('public_key', $publicKey)->where('is_active', true)->first();

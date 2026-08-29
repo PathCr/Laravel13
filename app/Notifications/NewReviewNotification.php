@@ -39,7 +39,7 @@ class NewReviewNotification extends Notification implements ShouldQueue
             ->subject('Новый отзыв')
             ->line("Поступил новый отзыв от {$this->review->author_name}")
             ->action('Посмотреть отзыв', url('/'))
-            ->line('Спасибо что изпользуете наше приложение!');
+            ->line('Спасибо что используете наше приложение!');
     }
 
     /**

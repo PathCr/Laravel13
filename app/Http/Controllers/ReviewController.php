@@ -7,6 +7,9 @@ use App\Models\Review;
 
 class ReviewController extends Controller
 {
+    /**
+     * Изменение статуса отзыва
+     */
     public function update(ReviewStatusRequest $request, Review $review)
     {
         $this->authorize('update', $review);

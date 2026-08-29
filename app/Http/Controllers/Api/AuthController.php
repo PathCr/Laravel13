@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    /**
+     * Метод регистрации пользователя
+     */
     public function register(RegisterRequest $request)
     {
         $validated = $request->validated();
@@ -24,6 +27,9 @@ class AuthController extends Controller
         ], 201);
    }
 
+   /**
+     * Метод авторизации пользователя, опираясь на токен Bearer
+     */
    public function login(LoginRequest $request)
    {
        $validated = $request->validated();

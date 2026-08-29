@@ -10,6 +10,7 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->get('/me', function (Request $request) { return $request->user(); });
 Route::middleware('auth:sanctum')->group(function (){
+    Route::get('/reviews', [\App\Http\Controllers\Api\ReviewController::class, 'index']);
     Route::apiResource('sites', SiteController::class);
     Route::get('/sites/{site}/reviews', [SiteController::class, 'reviews']);
     Route::patch("/reviews/{review}", [ReviewController::class, 'update']);
